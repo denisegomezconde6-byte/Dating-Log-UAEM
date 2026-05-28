@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Agenda TICS</title>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f7fb;
+color:#333;
+}
+
+/* HEADER */
+
+header{
+background:#0f172a;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+font-size:28px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+height:80vh;
+
+background:
+linear-gradient(rgba(15,23,42,.8), rgba(15,23,42,.8)),
+url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1470&auto=format&fit=crop');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+color:white;
+padding:20px;
+}
+
+.hero-content h2{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+.hero-content button{
+padding:15px 30px;
+border:none;
+background:#38bdf8;
+color:white;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.hero-content button:hover{
+background:#0284c7;
+}
+
+/* SECCIONES */
+
+.section{
+padding:60px 20px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:40px;
+font-size:35px;
+color:#0f172a;
+}
+
+/* TARJETAS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#0f172a;
+}
+
+/* FORMULARIO */
+
+.form-container{
+background:white;
+max-width:700px;
+margin:auto;
+padding:40px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+form{
+display:flex;
+flex-direction:column;
+}
+
+input,
+select,
+textarea{
+margin-bottom:20px;
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+/* BOTONES */
+
+button{
+padding:12px;
+border:none;
+background:#0f172a;
+color:white;
+border-radius:10px;
+cursor:pointer;
+margin:5px;
+transition:0.3s;
+}
+
+button:hover{
+background:#1e293b;
+}
+
+/* TABLA */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:30px;
+background:white;
+}
+
+table th,
+table td{
+padding:15px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+table th{
+background:#0f172a;
+color:white;
+}
+
+/* FOOTER */
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:50px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero-content h2{
+font-size:35px;
+}
+
+nav{
+display:none;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header>
+
+<h1>Agenda TICS</h1>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#agenda">Agendar</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h2>Sistema de Agenda de Citas</h2>
+
+<p>
+Plataforma para organizar la atención de alumnos del área de TICS.
+</p>
+
+<button onclick="document.getElementById('agenda').scrollIntoView()">
+Reservar Cita
+</button>
+
+</div>
+
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="section" id="servicios">
+
+<h2 class="section-title">Servicios</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Recuperación de Correo</h3>
+<p>Ayuda para recuperar cuentas institucionales.</p>
+</div>
+
+<div class="card">
+<h3>Soporte Técnico</h3>
+<p>Solución de problemas técnicos.</p>
+</div>
+
+<div class="card">
+<h3>Cambio de Contraseña</h3>
+<p>Actualización y recuperación de accesos.</p>
+</div>
+
+<div class="card">
+<h3>Asesorías</h3>
+<p>Orientación tecnológica para estudiantes.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FORMULARIO -->
+
+<section class="section" id="agenda">
+
+<h2 class="section-title">Agendar Cita</h2>
+
+<div class="form-container">
+
+<form id="formulario">
+
+<input
+type="text"
+id="nombre"
+placeholder="Nombre completo"
+required
+>
+
+<input
+type="text"
+id="matricula"
+placeholder="Matrícula"
+required
+>
+
+<input
+type="email"
+id="correo"
+placeholder="Correo institucional"
+required
+>
+
+<select id="servicio" required>
+
+<option value="">
+Selecciona un servicio
+</option>
+
+<option>
+Recuperación de correo
+</option>
+
+<option>
+Soporte técnico
+</option>
+
+<option>
+Cambio de contraseña
+</option>
+
+<option>
+Asesoría
+</option>
+
+</select>
+
+<input
+type="date"
+id="fecha"
+required
+>
+
+<input
+type="time"
+id="hora"
+required
+>
+
+<textarea
+id="problema"
+rows="4"
+placeholder="Describe el asunto o problema"
+></textarea>
+
+<button type="submit">
+Guardar Cita
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- PANEL ADMIN -->
+
+<div id="adminPanel" style="display:none;">
+
+<section class="section">
+
+<h2 class="section-title">
+Citas Registradas
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Nombre</th>
+<th>Matrícula</th>
+<th>Servicio</th>
+<th>Fecha</th>
+<th>Hora</th>
+<th>Asunto</th>
+<th>Estado</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaCitas">
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+Agenda TICS © 2026 | Proyecto Escolar
+</p>
+
+</footer>
+
+<script>
+
+/* CONTRASEÑA ADMIN */
+
+const password = prompt(
+"Ingrese contraseña de administrador"
+);
+
+/* MOSTRAR PANEL */
+
+if(password === "admin123"){
+
+document
+.getElementById("adminPanel")
+.style.display = "block";
+
+}
+
+/* VARIABLES */
+
+const formulario =
+document.getElementById("formulario");
+
+const tabla =
+document.getElementById("tablaCitas");
+
+/* LOCAL STORAGE */
+
+let citas =
+JSON.parse(localStorage.getItem("citas"))
+|| [];
+
+/* MOSTRAR CITAS */
+
+function mostrarCitas(){
+
+tabla.innerHTML = "";
+
+citas.forEach((cita, index) => {
+
+const fila =
+document.createElement("tr");
+
+fila.innerHTML = `
+
+<td>${cita.nombre}</td>
+
+<td>${cita.matricula}</td>
+
+<td>${cita.servicio}</td>
+
+<td>${cita.fecha}</td>
+
+<td>${cita.hora}</td>
+
+<td>${cita.problema}</td>
+
+<td>${cita.estado}</td>
+
+<td>
+
+<button onclick="marcarAsistida(${index})">
+Asistida
+</button>
+
+<button onclick="eliminarCita(${index})">
+Eliminar
+</button>
+
+</td>
+
+`;
+
+tabla.appendChild(fila);
+
+});
+
+}
+
+/* GUARDAR CITA */
+
+formulario.addEventListener(
+"submit",
+function(e){
+
+e.preventDefault();
+
+const nuevaCita = {
+
+nombre:
+document.getElementById("nombre").value,
+
+matricula:
+document.getElementById("matricula").value,
+
+servicio:
+document.getElementById("servicio").value,
+
+fecha:
+document.getElementById("fecha").value,
+
+hora:
+document.getElementById("hora").value,
+
+problema:
+document.getElementById("problema").value,
+
+estado:"Pendiente"
+
+};
+
+citas.push(nuevaCita);
+
+/* GUARDAR */
+
+localStorage.setItem(
+"citas",
+JSON.stringify(citas)
+);
+
+/* ACTUALIZAR */
+
+mostrarCitas();
+
+alert("Cita registrada correctamente");
+
+formulario.reset();
+
+}
+);
+
+/* MARCAR ASISTIDA */
+
+function marcarAsistida(index){
+
+citas[index].estado = "Asistida";
+
+localStorage.setItem(
+"citas",
+JSON.stringify(citas)
+);
+
+mostrarCitas();
+
+}
+
+/* ELIMINAR */
+
+function eliminarCita(index){
+
+citas.splice(index,1);
+
+localStorage.setItem(
+"citas",
+JSON.stringify(citas)
+);
+
+mostrarCitas();
+
+}
+
+/* CARGAR AL INICIO */
+
+mostrarCitas();
+
+</script>
+
+</body>
+</html>
